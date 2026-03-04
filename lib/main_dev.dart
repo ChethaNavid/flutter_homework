@@ -7,6 +7,7 @@ import 'data/repositories/app_settings_repository.dart';
 import 'data/repositories/app_settings_repository_mock.dart';
 import 'ui/states/player_state.dart';
 import 'ui/states/settings_state.dart';
+import 'ui/screens/library/view_model/library_view_model.dart';
 
 /// Configure provider dependencies for dev environment
 List<SingleChildWidget> get devProviders {
@@ -24,6 +25,14 @@ List<SingleChildWidget> get devProviders {
     ChangeNotifierProvider<AppSettingsState>(
       create: (context) =>
           AppSettingsState(context.read<AppSettingsRepository>())..init(),
+    ),
+
+    // 5 - Inject the library view model (needs repository and player state)
+    ChangeNotifierProvider<LibraryViewModel>(
+      create: (context) => LibraryViewModel(
+        songRepository: context.read<SongRepository>(),
+        playerState: context.read<PlayerState>(),
+      )..init(),
     ),
   ];
 }
